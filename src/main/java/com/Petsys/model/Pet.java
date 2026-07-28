@@ -7,6 +7,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Data
@@ -29,6 +30,13 @@ public class Pet {
 
     @Column(nullable = false)
     private PetCategoria categoria;
+
+    @ManyToOne
+    @JoinColumn(name = "dono_id") //FK
+    private Dono dono;
+
+    @OneToMany(mappedBy = "pet")
+    private List<Servico> servicos;
 
     @PrePersist
     protected void onCreated(){
