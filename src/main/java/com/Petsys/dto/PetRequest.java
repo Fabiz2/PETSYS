@@ -16,5 +16,7 @@ public class PetRequest {
     private Integer idade;
     @Schema(description = "Categoria do pet (CACHORRO, GATO, HAMSTER OU REPTIL)", example = "CACHORRO")
     private PetCategoria categoria;
+    @Schema(description = "Dono do pet", example = "1")
+    private Long donoId;
 
 }

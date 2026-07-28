@@ -31,7 +31,7 @@ public class Servico {
         dtServico = LocalDateTime.now();
     }
 
-    @ManyToMany
+    @ManyToOne
     @JoinColumn(name = "pet_id", nullable = false)
     private Pet pet;
 }

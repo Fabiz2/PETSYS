@@ -2,6 +2,7 @@ package com.Petsys.controller;
 
 
 import com.Petsys.dto.PetRequest;
+import com.Petsys.dto.PetResponse;
 import com.Petsys.model.Pet;
 import com.Petsys.service.PetService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,14 +20,13 @@ public class PetController {
     private PetService petService;
 
     @PostMapping
-    public ResponseEntity<Pet> cadastrar(PetRequest pet){
-        Pet petSalvo = petService.cadastrar(pet);
-
+    public ResponseEntity<PetResponse> cadastrar(PetRequest pet){
+        PetResponse petSalvo = petService.cadastrar(pet);
         return ResponseEntity.status(HttpStatus.CREATED).body(petSalvo);
     }
 
     @GetMapping
-    public ResponseEntity<List<Pet>> listar(
+    public ResponseEntity<List<PetResponse>> listar(
             @RequestParam(required = false) String categoria,
             @RequestParam(required = false) String nome,
             @RequestParam(required = false) Long id
@@ -36,7 +36,7 @@ public class PetController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deletar(@PathVariable Long id) {
-        petService.deletar(id);
+        //petService.deletar(id);
         return ResponseEntity.noContent().build();
     }
 
