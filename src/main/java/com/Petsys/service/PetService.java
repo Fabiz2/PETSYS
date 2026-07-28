@@ -8,7 +8,9 @@ import com.Petsys.model.PetCategoria;
 import com.Petsys.repository.DonoRepository;
 import com.Petsys.repository.PetRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -40,19 +42,20 @@ public class PetService {
 
         List<Pet> pets;
 
-        if(categoria != null && !categoria.isBlank()){
-            pets = petRepository.findByCategoria(PetCategoria.valueOf(categoria.toUpperCase()));
-        } else if(nome != null && !nome.isBlank()){
-            pets = petRepository.findByNomeContainingIgnoreCase(nome);
-        } else if (id != null) {
+        if (id != null) {
             Pet pet = petRepository.findById(id)
-                    .orElseThrow(() -> new IllegalArgumentException(
-                            "Pet não encontrado com o id: " + id
+                    .orElseThrow(() -> new ResponseStatusException(
+                            HttpStatus.NOT_FOUND, "Pet não encontrado"
                     ));
 
-            pets = List.of(pet);
+            return List.of(toResponse(pet));
+        }
 
-        } else {
+        if(categoria != null && !categoria.isBlank()){
+            pets = petRepository.findByCategoria(PetCategoria.valueOf(categoria.toUpperCase()));
+        } else if(nome != null && !nome.isBlank()) {
+            pets = petRepository.findByNomeContainingIgnoreCase(nome);
+        }else {
             pets = petRepository.findAll();
         }
 
@@ -68,13 +71,6 @@ public class PetService {
                 .dtCreated(pet.getDtCreated())
                 .donoNome(pet.getDono() != null ? pet.getDono().getNome() : null)
                 .build();
-    }
-
-    public PetResponse buscarPorId(Long id) {
-        Pet pet = petRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Pet não encontrado com o ID: " + id));
-
-        return toResponse(pet);
     }
 
     public void deletar(Long id) {
